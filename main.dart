@@ -213,7 +213,7 @@ class _HomeState extends State<Home> {
             child: Column(children: [
               action(Icons.favorite, p.liked ? '1' : '0',
                   () => setState(() => p.liked = !p.liked),
-                  p.liked ? red : null),
+                  p.liked ? red : Colors.white),
               action(Icons.chat_bubble_rounded, '${p.comments.length}', () => comment(p)),
               action(
                   Icons.reply_rounded,
