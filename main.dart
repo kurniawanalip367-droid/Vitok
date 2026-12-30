@@ -255,31 +255,134 @@ class _HomeState extends State<Home> {
         ),
       ]);
 
-  Widget shop() => SafeArea(
-        child: ListView(padding: const EdgeInsets.all(16), children: [
-          const Text('Shop',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 12),
-          for (final item in ['Lampu meja', 'Botol minum', 'Tas selempang'])
-            Card(
-              color: card,
-              margin: const EdgeInsets.only(bottom: 12),
-              child: ListTile(
-                contentPadding: const EdgeInsets.all(12),
-                leading: const CircleAvatar(
-                    backgroundColor: Color(0x33FF2348),
-                    child: Icon(Icons.shopping_bag_outlined, color: red)),
-                title: Text(item),
-                subtitle: const Text('Cari di marketplace'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => launchUrl(
-                  Uri.https('www.tokopedia.com', '/search', {'q': item}),
-                  mode: LaunchMode.externalApplication,
+  static const produk = [
+    ('Lampu meja', '💡', 45000),
+    ('Botol minum', '🥤', 35000),
+    ('Tas selempang', '👜', 75000),
+    ('Sepatu olahraga', '👟', 120000),
+    ('Earphone', '🎧', 55000),
+    ('Kaos polos', '👕', 40000),
+    ('Jam tangan', '⌚', 90000),
+    ('Tripod HP', '📱', 65000),
+  ];
+  String cari = '';
+  final keranjang = <int>[];
+
+  void marketplace(String q) => launchUrl(
+        Uri.https('www.tokopedia.com', '/search', {'q': q}),
+        mode: LaunchMode.externalApplication,
+      );
+
+  void bukaKeranjang() => showModalBottomSheet(
+        context: context,
+        builder: (c) => StatefulBuilder(builder: (c, refresh) {
+          final total = keranjang.fold<int>(0, (n, i) => n + produk[i].$3);
+          return ListView(padding: const EdgeInsets.all(12), children: [
+            Text('Keranjang • perkiraan ${rupiah(total)}',
+                style: const TextStyle(
+                    fontSize: 18, fontWeight: FontWeight.bold)),
+            if (keranjang.isEmpty)
+              const ListTile(title: Text('Keranjang masih kosong')),
+            for (var k = 0; k < keranjang.length; k++)
+              ListTile(
+                leading: Text(produk[keranjang[k]].$2,
+                    style: const TextStyle(fontSize: 28)),
+                title: Text(produk[keranjang[k]].$1),
+                subtitle: const Text('Ketuk untuk cari di Tokopedia'),
+                onTap: () => marketplace(produk[keranjang[k]].$1),
+                trailing: IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () {
+                    refresh(() => keranjang.removeAt(k));
+                    setState(() {});
+                  },
+                ),
+              ),
+          ]);
+        }),
+      );
+
+  Widget shop() {
+    final hasil = [
+      for (var i = 0; i < produk.length; i++)
+        if (produk[i].$1.toLowerCase().contains(cari.toLowerCase())) i
+    ];
+    return SafeArea(
+      child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+          child: Row(children: [
+            Expanded(
+              child: TextField(
+                onChanged: (t) => setState(() => cari = t),
+                onSubmitted: marketplace,
+                decoration: InputDecoration(
+                  isDense: true,
+                  hintText: 'Cari produk',
+                  prefixIcon: const Icon(Icons.search),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12)),
                 ),
               ),
             ),
-        ]),
-      );
+            IconButton(
+              onPressed: bukaKeranjang,
+              icon: Badge(
+                isLabelVisible: keranjang.isNotEmpty,
+                label: Text('${keranjang.length}'),
+                child: const Icon(Icons.shopping_cart_outlined),
+              ),
+            ),
+          ]),
+        ),
+        const Text('Produk dan harga contoh', style: TextStyle(fontSize: 11)),
+        Expanded(
+          child: GridView.count(
+            crossAxisCount: 2,
+            padding: const EdgeInsets.all(10),
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: .68,
+            children: [
+              for (final i in hasil)
+                Card(
+                  color: card,
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => marketplace(produk[i].$1),
+                            child: Center(
+                                child: Text(produk[i].$2,
+                                    style: const TextStyle(fontSize: 64))),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(produk[i].$1, maxLines: 1),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(rupiah(produk[i].$3),
+                              style: const TextStyle(
+                                  color: red, fontWeight: FontWeight.bold)),
+                        ),
+                        TextButton.icon(
+                          onPressed: () => setState(() => keranjang.add(i)),
+                          icon: const Icon(Icons.add_shopping_cart, size: 18),
+                          label: const Text('Keranjang'),
+                        ),
+                      ]),
+                ),
+            ],
+          ),
+        ),
+      ]),
+    );
+  }
 
   String name = 'kamu', bio = 'Tonton • Buat • Bagikan';
 
