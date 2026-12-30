@@ -111,6 +111,11 @@ class _HomeState extends State<Home> {
   }
 
   void comment(Post p) {
+    if (!komentarAktif) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Komentar dimatikan')));
+      return;
+    }
     final input = TextEditingController();
     showModalBottomSheet(
       context: context,
@@ -533,8 +538,10 @@ class _HomeState extends State<Home> {
                   }),
                 ],
               'Notifikasi' => [
-                  if (riwayat.isEmpty) info('Belum ada notifikasi'),
-                  for (final r in riwayat) info(r, 'Simulasi'),
+                  if (!notifAktif) info('Notifikasi dimatikan'),
+                  if (notifAktif && riwayat.isEmpty) info('Belum ada notifikasi'),
+                  if (notifAktif)
+                    for (final r in riwayat) info(r, 'Simulasi'),
                 ],
               'Bantuan & Dukungan' => [
                   info('Cara menambah video', 'Tekan tombol + di bawah.'),
@@ -551,6 +558,146 @@ class _HomeState extends State<Home> {
               body: ListView(padding: const EdgeInsets.all(16), children: isi),
             );
           }),
+        ),
+      );
+
+  bool komentarAktif = true, notifAktif = true;
+  final mulai = DateTime.now();
+
+  void pengaturan() => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => StatefulBuilder(builder: (c, refresh) {
+            void ubah(VoidCallback f) {
+              refresh(f);
+              setState(() {});
+            }
+
+            void pesan(String judul, String teks) => showDialog(
+                  context: c,
+                  builder: (d) => AlertDialog(
+                    title: Text(judul),
+                    content: Text(teks),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(d),
+                          child: const Text('Tutup')),
+                    ],
+                  ),
+                );
+
+            Widget menu(IconData i, String t, VoidCallback f) => ListTile(
+                  leading: Icon(i, color: Colors.white54),
+                  title: Text(t),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: f,
+                );
+            Widget saklar(IconData i, String t, bool v, ValueChanged<bool> f) =>
+                SwitchListTile(
+                  secondary: Icon(i, color: Colors.white54),
+                  title: Text(t),
+                  value: v,
+                  onChanged: (x) => ubah(() => f(x)),
+                );
+            Widget belum(IconData i, String t) => ListTile(
+                  enabled: false,
+                  leading: Icon(i),
+                  title: Text(t),
+                  subtitle: const Text('Perlu akun dan server'),
+                );
+            Widget judul(String t) => Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
+                  child:
+                      Text(t, style: const TextStyle(color: Colors.white54)),
+                );
+
+            return Scaffold(
+              appBar: AppBar(title: const Text('Pengaturan dan privasi')),
+              body: ListView(children: [
+                judul('Aktivitas'),
+                menu(Icons.video_library, 'Kelola postingan', kelola),
+                menu(Icons.live_tv, 'LIVE', () => open('Live Streaming')),
+                saklar(Icons.notifications, 'Notifikasi dalam aplikasi',
+                    notifAktif, (x) => notifAktif = x),
+                menu(Icons.hourglass_bottom, 'Waktu dan kesejahteraan', () {
+                  final m = DateTime.now().difference(mulai).inMinutes;
+                  pesan('Waktu pemakaian', '$m menit sejak aplikasi dibuka.');
+                }),
+                judul('Akun'),
+                menu(Icons.person, 'Akun', editProfile),
+                menu(Icons.shopping_bag, 'Keranjang Anda', bukaKeranjang),
+                menu(
+                    Icons.reply,
+                    'Bagikan profil',
+                    () => SharePlus.instance.share(
+                        ShareParams(text: 'Ikuti @$name di Vitok!'))),
+                belum(Icons.lock, 'Akun privat'),
+                belum(Icons.block, 'Akun yang diblokir'),
+                judul('Interaksi'),
+                saklar(Icons.chat_bubble, 'Komentar', komentarAktif,
+                    (x) => komentarAktif = x),
+                belum(Icons.send, 'Pesan langsung'),
+                judul('Konten & Tampilan'),
+                saklar(Icons.volume_off, 'Bisukan video', Video.bisu,
+                    (x) => Video.bisu = x),
+                judul('Cache & Seluler'),
+                menu(Icons.delete, 'Kosongkan daftar video', () {
+                  ubah(() {
+                    posts.clear();
+                    page = 0;
+                  });
+                  pesan('Selesai', 'File asli di galeri tidak dihapus.');
+                }),
+                judul('Dukungan & Tentang'),
+                menu(Icons.headset_mic, 'Pusat Bantuan',
+                    () => open('Bantuan & Dukungan')),
+                menu(
+                    Icons.privacy_tip,
+                    'Pusat Privasi',
+                    () => pesan('Privasi',
+                        'Video dan profil hanya ada di HP ini. Iklan Google AdMob dapat mengumpulkan data perangkat.')),
+                menu(
+                    Icons.info,
+                    'Ketentuan dan Kebijakan',
+                    () => pesan('Ketentuan',
+                        'Masih versi uji. Ketentuan resmi harus dibuat sebelum aplikasi dirilis.')),
+                judul('Login'),
+                belum(Icons.swap_horiz, 'Beralih akun'),
+                belum(Icons.logout, 'Keluar'),
+                const SizedBox(height: 24),
+              ]),
+            );
+          }),
+        ),
+      );
+
+  void kelola() => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => StatefulBuilder(
+            builder: (c, refresh) => Scaffold(
+              appBar: AppBar(title: const Text('Kelola postingan')),
+              body: ListView(children: [
+                if (posts.isEmpty) const ListTile(title: Text('Belum ada video')),
+                for (var i = 0; i < posts.length; i++)
+                  ListTile(
+                    leading: const Icon(Icons.movie),
+                    title: Text('Video ${i + 1}'),
+                    subtitle: Text(posts[i].file.uri.pathSegments.last),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () {
+                        refresh(() => posts.removeAt(i));
+                        setState(() => page = 0);
+                        if (pages.hasClients && posts.isNotEmpty) {
+                          pages.jumpToPage(0);
+                        }
+                      },
+                    ),
+                  ),
+              ]),
+            ),
+          ),
         ),
       );
 
@@ -628,7 +775,7 @@ class _HomeState extends State<Home> {
             IconButton(
                 onPressed: () => open('Notifikasi'), icon: const Icon(Icons.notifications_none)),
             IconButton(
-                onPressed: () => open('Pengaturan Akun'), icon: const Icon(Icons.settings_outlined)),
+                onPressed: pengaturan, icon: const Icon(Icons.settings_outlined)),
           ]),
           const SizedBox(height: 16),
           gradient(Row(children: [
@@ -763,6 +910,7 @@ class _HomeState extends State<Home> {
 
 class Video extends StatefulWidget {
   const Video(this.file, {required this.active, super.key});
+  static bool bisu = false;
   final File file;
   final bool active;
   @override
@@ -783,11 +931,15 @@ class _VideoState extends State<Video> {
     });
   }
 
-  void sync() => widget.active ? c.play() : c.pause();
+  void sync() {
+    c.setVolume(Video.bisu ? 0 : 1);
+    widget.active ? c.play() : c.pause();
+  }
 
   @override
   void didUpdateWidget(Video old) {
     super.didUpdateWidget(old);
+    c.setVolume(Video.bisu ? 0 : 1);
     if (old.active != widget.active) sync();
   }
 
