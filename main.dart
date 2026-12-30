@@ -12,7 +12,7 @@ const bannerId = 'ca-app-pub-3940256099942544/6300978111';
 const interstitialId = 'ca-app-pub-3940256099942544/1033173712';
 const red = Color(0xFFFF2348);
 const card = Color(0xFF16161D);
-final logo = base64Decode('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');
+final logo = base64Decode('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');
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,6 +38,7 @@ class Post {
   Post(this.file);
   final File file;
   bool liked = false;
+  bool saved = false;
   final comments = <String>[];
 }
 
@@ -140,92 +141,119 @@ class _HomeState extends State<Home> {
     );
   }
 
+  bool following = false;
+
+  void soon() => ScaffoldMessenger.of(context)
+      .showSnackBar(const SnackBar(content: Text('Segera hadir')));
+
   Widget action(IconData icon, String label, VoidCallback tap,
           [Color color = Colors.white]) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Column(children: [
-          IconButton.filled(
-            style: IconButton.styleFrom(
-                backgroundColor: Colors.black45,
-                fixedSize: const Size(52, 52)),
-            onPressed: tap,
-            icon: Icon(icon, size: 28, color: color),
-          ),
-          const SizedBox(height: 4),
-          Text(label, style: const TextStyle(fontSize: 12)),
-        ]),
+      GestureDetector(
+        onTap: tap,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Column(children: [
+            Icon(icon,
+                size: 38,
+                color: color,
+                shadows: const [Shadow(blurRadius: 8)]),
+            Text(label,
+                style: const TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.bold)),
+          ]),
+        ),
       );
 
-  Widget feed() {
-    if (posts.isEmpty) {
-      return Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ClipRRect(
-              borderRadius: BorderRadius.circular(22),
-              child: Image.memory(logo, width: 88, height: 88)),
-          const SizedBox(height: 20),
-          const Text('Mulai cerita Anda',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 16),
-          FilledButton.icon(
+  Widget topTab(String text, bool value) => GestureDetector(
+        onTap: () => setState(() => following = value),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(text,
+                style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    color:
+                        following == value ? Colors.white : Colors.white60)),
+            Container(
+                margin: const EdgeInsets.only(top: 4),
+                width: 28,
+                height: 3,
+                color: following == value ? red : Colors.transparent),
+          ]),
+        ),
+      );
+
+  Widget videoPages() => posts.isEmpty
+      ? Center(
+          child: FilledButton.icon(
               onPressed: addVideo,
               icon: const Icon(Icons.add),
-              label: const Text('Pilih video')),
-        ]),
-      );
-    }
-    return PageView.builder(
-      controller: pages,
-      scrollDirection: Axis.vertical,
-      onPageChanged: onPage,
-      itemCount: posts.length,
-      itemBuilder: (_, i) {
-        final p = posts[i];
-        return Stack(fit: StackFit.expand, children: [
-          Video(p.file, active: tab == 0 && i == page, key: ObjectKey(p)),
-          const IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black54,
-                    Colors.transparent,
-                    Colors.transparent,
-                    Colors.black87
-                  ],
-                  stops: [0, .2, .65, 1],
-                ),
+              label: const Text('Tambah video pertama')))
+      : PageView.builder(
+          controller: pages,
+          scrollDirection: Axis.vertical,
+          onPageChanged: onPage,
+          itemCount: posts.length,
+          itemBuilder: (_, i) {
+            final p = posts[i];
+            return Stack(fit: StackFit.expand, children: [
+              Video(p.file,
+                  active: tab == 0 && !following && i == page,
+                  key: ObjectKey(p)),
+              Positioned(
+                left: 14,
+                right: 90,
+                bottom: 14,
+                child: Text(
+                    '@$name\nSemangat selalu 😁💪\n#VITOK #FYP #Viral\n♫ Original Sound - VITOK',
+                    style: const TextStyle(
+                        height: 1.6, shadows: [Shadow(blurRadius: 6)])),
               ),
-            ),
-          ),
-          const Positioned(
-            left: 16,
-            bottom: 20,
-            child: Text('@kamu',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          ),
-          Positioned(
-            right: 8,
-            bottom: 24,
-            child: Column(children: [
-              action(Icons.favorite, p.liked ? '1' : '0',
-                  () => setState(() => p.liked = !p.liked),
-                  p.liked ? red : Colors.white),
-              action(Icons.chat_bubble_rounded, '${p.comments.length}', () => comment(p)),
-              action(
-                  Icons.reply_rounded,
-                  'Bagikan',
-                  () => SharePlus.instance
-                      .share(ShareParams(files: [XFile(p.file.path)]))),
-            ]),
-          ),
-        ]);
-      },
-    );
-  }
+              Positioned(
+                right: 10,
+                bottom: 14,
+                child: Column(children: [
+                  CircleAvatar(
+                      radius: 25, backgroundImage: MemoryImage(logo)),
+                  action(
+                      Icons.favorite,
+                      p.liked ? '1' : '0',
+                      () => setState(() => p.liked = !p.liked),
+                      p.liked ? red : Colors.white),
+                  action(Icons.sms, '${p.comments.length}', () => comment(p)),
+                  action(
+                      Icons.bookmark,
+                      p.saved ? '1' : '0',
+                      () => setState(() => p.saved = !p.saved),
+                      p.saved ? Colors.amber : Colors.white),
+                  action(
+                      Icons.reply,
+                      'Bagikan',
+                      () => SharePlus.instance
+                          .share(ShareParams(files: [XFile(p.file.path)]))),
+                ]),
+              ),
+            ]);
+          },
+        );
+
+  Widget feed() => Stack(children: [
+        IndexedStack(index: following ? 1 : 0, children: [
+          videoPages(),
+          const Center(child: Text('Belum ada akun yang diikuti')),
+        ]),
+        SafeArea(
+          child: Row(children: [
+            IconButton(onPressed: soon, icon: const Icon(Icons.live_tv)),
+            const Spacer(),
+            topTab('Mengikuti', true),
+            topTab('Untuk Anda', false),
+            const Spacer(),
+            IconButton(onPressed: soon, icon: const Icon(Icons.search)),
+          ]),
+        ),
+      ]);
 
   Widget shop() => SafeArea(
         child: ListView(padding: const EdgeInsets.all(16), children: [
@@ -253,72 +281,244 @@ class _HomeState extends State<Home> {
         ]),
       );
 
-  Widget stat(int n, String label) => Column(children: [
-        Text('$n',
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        Text(label, style: const TextStyle(color: Colors.white60)),
-      ]);
+  String name = 'kamu', bio = 'Tonton • Buat • Bagikan';
 
-  Widget profile(int likes) => Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          CircleAvatar(radius: 48, backgroundImage: MemoryImage(logo)),
-          const SizedBox(height: 12),
-          const Text('@kamu', style: TextStyle(fontSize: 18)),
-          const SizedBox(height: 20),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-            stat(posts.length, 'Video'),
-            stat(likes, 'Disukai'),
-          ]),
+  Future<void> editProfile() async {
+    final n = TextEditingController(text: name);
+    final b = TextEditingController(text: bio);
+    await showDialog(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Edit profil'),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextField(
+              controller: n,
+              maxLength: 24,
+              decoration: const InputDecoration(labelText: 'Nama')),
+          TextField(
+              controller: b,
+              maxLength: 80,
+              decoration: const InputDecoration(labelText: 'Bio')),
         ]),
+        actions: [
+          FilledButton(
+            onPressed: () {
+              setState(() {
+                if (n.text.trim().isNotEmpty) name = n.text.trim();
+                bio = b.text.trim();
+              });
+              Navigator.pop(c);
+            },
+            child: const Text('Simpan'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  BoxDecoration get box => BoxDecoration(
+      color: const Color(0xFF17171B), borderRadius: BorderRadius.circular(16));
+
+  Widget tile(IconData icon, String text, Color color) => Expanded(
+        child: GestureDetector(
+          onTap: soon,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: box,
+            child: Column(children: [
+              Icon(icon, color: color, size: 34),
+              const SizedBox(height: 8),
+              Text(text,
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w600)),
+            ]),
+          ),
+        ),
+      );
+
+  Widget row(Widget icon, String text, [VoidCallback? tap]) => ListTile(
+        dense: true,
+        leading: icon,
+        title: Text(text, style: const TextStyle(fontSize: 15)),
+        trailing: const Icon(Icons.chevron_right, color: Colors.blueGrey),
+        onTap: tap ?? soon,
+      );
+
+  Widget group(List<Widget> rows) => Container(
+        margin: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+        decoration: box,
+        child: Material(
+            type: MaterialType.transparency, child: Column(children: rows)),
+      );
+
+  Widget gradient(Widget child) => Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          gradient: const LinearGradient(
+              colors: [Color(0xFF4A12C4), Color(0xFFB0167A), Color(0xFFFF1F2D)]),
+        ),
+        child: child,
+      );
+
+  Widget profile() => SafeArea(
+        child: ListView(padding: const EdgeInsets.all(12), children: [
+          Row(children: [
+            Expanded(
+              child: GestureDetector(
+                onTap: editProfile,
+                child: Row(children: [
+                  CircleAvatar(radius: 30, backgroundImage: MemoryImage(logo)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(name,
+                              style: const TextStyle(
+                                  fontSize: 17, fontWeight: FontWeight.bold)),
+                          const Text('Edit profil >',
+                              style: TextStyle(
+                                  fontSize: 12, color: Colors.white60)),
+                        ]),
+                  ),
+                ]),
+              ),
+            ),
+            IconButton(
+                onPressed: soon, icon: const Icon(Icons.notifications_none)),
+            IconButton(
+                onPressed: soon, icon: const Icon(Icons.settings_outlined)),
+          ]),
+          const SizedBox(height: 16),
+          gradient(Row(children: [
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: const [
+                    Text('Saldo VITOK'),
+                    SizedBox(height: 6),
+                    Row(children: [
+                      Icon(Icons.monetization_on,
+                          color: Colors.amber, size: 30),
+                      SizedBox(width: 8),
+                      Text('Rp 0',
+                          style: TextStyle(
+                              fontSize: 26, fontWeight: FontWeight.bold)),
+                    ]),
+                  ]),
+            ),
+            FilledButton(
+                style: FilledButton.styleFrom(
+                    backgroundColor: Colors.black38,
+                    foregroundColor: Colors.white),
+                onPressed: soon,
+                child: const Text('Tarik')),
+          ])),
+          const SizedBox(height: 12),
+          Row(children: [
+            tile(Icons.add_box, 'Isi Saldo', const Color(0xFF7B5CFF)),
+            tile(Icons.card_giftcard, 'Gift', red),
+            tile(Icons.redeem, 'Bonus', Colors.amber),
+            tile(Icons.workspace_premium, 'VIP', Colors.amber),
+          ]),
+          group([
+            row(const Icon(Icons.live_tv, color: red), 'Live Streaming'),
+            row(const Icon(Icons.storefront, color: Colors.pinkAccent),
+                'Marketplace', () => setState(() => tab = 1)),
+            row(const Icon(Icons.bar_chart), 'Creator Center'),
+            row(const Icon(Icons.wallet, color: Colors.amber),
+                'Penghasilan Kreator'),
+          ]),
+          group([
+            row(const Icon(Icons.settings), 'Pengaturan Akun'),
+            row(const Icon(Icons.headset_mic), 'Bantuan & Dukungan'),
+            row(CircleAvatar(radius: 12, backgroundImage: MemoryImage(logo)),
+                'Tentang VITOK'),
+          ]),
+          const SizedBox(height: 12),
+          gradient(Row(children: [
+            const Text('👑', style: TextStyle(fontSize: 54)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('VITOK Premium',
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold)),
+                    const Text('Nikmati lebih banyak keuntungan!',
+                        style: TextStyle(fontSize: 12)),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: FilledButton(
+                          style: FilledButton.styleFrom(
+                              backgroundColor: const Color(0xFFFFCC00),
+                              foregroundColor: Colors.black),
+                          onPressed: soon,
+                          child: const Text('Gabung Sekarang ▶')),
+                    ),
+                  ]),
+            ),
+          ])),
+        ]),
+      );
+
+  Widget navItem(int i, IconData icon, String label) => Expanded(
+        child: InkWell(
+          onTap: () => setState(() => tab = i),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, color: tab == i ? red : Colors.white),
+            Text(label,
+                style: TextStyle(
+                    fontSize: 11, color: tab == i ? red : Colors.white)),
+          ]),
+        ),
       );
 
   @override
   Widget build(BuildContext context) {
-    final likes = posts.where((p) => p.liked).length;
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        scrolledUnderElevation: 0,
-        centerTitle: true,
-        title: tab != 0
-            ? null
-            : Row(mainAxisSize: MainAxisSize.min, children: [
-                ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.memory(logo, width: 30, height: 30)),
-                const SizedBox(width: 8),
-                const Text('VITOK',
-                    style: TextStyle(
-                        fontWeight: FontWeight.w800, letterSpacing: 4)),
-              ]),
-      ),
       body: IndexedStack(index: tab, children: [
         feed(),
         shop(),
-        profile(likes),
+        const Center(child: Text('Kotak Masuk\nBelum ada pesan')),
+        profile(),
       ]),
-      bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
-        if (bannerReady)
-          SizedBox(width: 320, height: 50, child: AdWidget(ad: banner!)),
-        NavigationBar(
-          selectedIndex: tab < 2 ? tab : 3,
-          onDestinationSelected: (i) {
-            if (i == 2) {
-              addVideo();
-            } else {
-              setState(() => tab = i == 3 ? 2 : i);
-            }
-          },
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home), label: 'Beranda'),
-            NavigationDestination(icon: Icon(Icons.store), label: 'Shop'),
-            NavigationDestination(
-                icon: Icon(Icons.add_box, color: red), label: 'Buat'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profil'),
-          ],
-        ),
-      ]),
+      bottomNavigationBar: SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          if (bannerReady)
+            SizedBox(width: 320, height: 50, child: AdWidget(ad: banner!)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(children: [
+              navItem(0, Icons.home_filled, 'Beranda'),
+              navItem(1, Icons.shopping_bag_outlined, 'Shop'),
+              Expanded(
+                child: Center(
+                  child: SizedBox(
+                    width: 50,
+                    height: 34,
+                    child: IconButton.filled(
+                        padding: EdgeInsets.zero,
+                        style: IconButton.styleFrom(
+                            backgroundColor: red,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10))),
+                        onPressed: addVideo,
+                        icon: const Icon(Icons.add)),
+                  ),
+                ),
+              ),
+              navItem(2, Icons.chat_bubble_outline, 'Kotak Masuk'),
+              navItem(3, Icons.person_outline, 'Profil'),
+            ]),
+          ),
+        ]),
+      ),
     );
   }
 }
@@ -363,9 +563,13 @@ class _VideoState extends State<Video> {
   Widget build(BuildContext context) => c.value.isInitialized
       ? GestureDetector(
           onTap: () => c.value.isPlaying ? c.pause() : c.play(),
-          child: Center(
-              child: AspectRatio(
-                  aspectRatio: c.value.aspectRatio, child: VideoPlayer(c))),
+          child: FittedBox(
+              fit: c.value.aspectRatio < 1 ? BoxFit.cover : BoxFit.contain,
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox(
+                  width: c.value.size.width,
+                  height: c.value.size.height,
+                  child: VideoPlayer(c))),
         )
       : const Center(child: CircularProgressIndicator());
 }
