@@ -245,7 +245,7 @@ class _HomeState extends State<Home> {
         ]),
         SafeArea(
           child: Row(children: [
-            IconButton(onPressed: soon, icon: const Icon(Icons.live_tv)),
+            IconButton(onPressed: () => open('Live Streaming'), icon: const Icon(Icons.live_tv)),
             const Spacer(),
             topTab('Mengikuti', true),
             topTab('Untuk Anda', false),
@@ -316,12 +316,147 @@ class _HomeState extends State<Home> {
     );
   }
 
+  int saldo = 0;
+  bool vip = false, bonusDiambil = false;
+  final riwayat = <String>[];
+
+  String rupiah(int n) =>
+      'Rp ${n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (m) => '.')}';
+
+  Future<void> rekam() async {
+    final x = await ImagePicker().pickVideo(source: ImageSource.camera);
+    if (x == null || !mounted) return;
+    Navigator.popUntil(context, (r) => r.isFirst);
+    setState(() {
+      posts.insert(0, Post(File(x.path)));
+      tab = 0;
+      page = 0;
+      following = false;
+    });
+    if (pages.hasClients) pages.jumpToPage(0);
+  }
+
+  void open(String title) => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => StatefulBuilder(builder: (c, refresh) {
+            void ubah(int jumlah, String catatan) {
+              if (saldo + jumlah < 0) {
+                ScaffoldMessenger.of(c).showSnackBar(
+                    const SnackBar(content: Text('Saldo tidak cukup')));
+                return;
+              }
+              refresh(() {
+                saldo += jumlah;
+                riwayat.insert(0, '$catatan: ${rupiah(jumlah.abs())}');
+              });
+              setState(() {});
+            }
+
+            Widget btn(String text, VoidCallback? tap) => Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: FilledButton(onPressed: tap, child: Text(text)));
+            Widget info(String a, [String b = '']) => ListTile(
+                title: Text(a), subtitle: b.isEmpty ? null : Text(b));
+            final money = [
+              info('Saldo: ${rupiah(saldo)}',
+                  'SIMULASI, bukan uang sungguhan'),
+            ];
+            final likes = posts.where((p) => p.liked).length;
+            final komentar =
+                posts.fold<int>(0, (n, p) => n + p.comments.length);
+
+            final List<Widget> isi = switch (title) {
+              'Isi Saldo' => [
+                  ...money,
+                  for (final n in [10000, 50000, 100000])
+                    btn('Isi ${rupiah(n)}', () => ubah(n, 'Isi saldo')),
+                ],
+              'Tarik' => [
+                  ...money,
+                  for (final n in [10000, 50000])
+                    btn('Tarik ${rupiah(n)}', () => ubah(-n, 'Tarik')),
+                ],
+              'Gift' => [
+                  ...money,
+                  btn('Kirim 🌹 Rp 1.000', () => ubah(-1000, 'Gift mawar')),
+                  btn('Kirim 🎂 Rp 5.000', () => ubah(-5000, 'Gift kue')),
+                  btn('Kirim 🚀 Rp 25.000', () => ubah(-25000, 'Gift roket')),
+                ],
+              'Bonus' => [
+                  ...money,
+                  btn(
+                      bonusDiambil ? 'Bonus sudah diambil' : 'Ambil Rp 500',
+                      bonusDiambil
+                          ? null
+                          : () {
+                              bonusDiambil = true;
+                              ubah(500, 'Bonus');
+                            }),
+                ],
+              'VIP' => [
+                  info(vip ? '👑 Anda anggota VIP' : 'VITOK Premium',
+                      'Mode uji coba, tidak ada pembayaran'),
+                  btn(vip ? 'Berhenti' : 'Coba VIP', () {
+                    refresh(() => vip = !vip);
+                    setState(() {});
+                  }),
+                ],
+              'Live Streaming' => [
+                  info('Siaran langsung belum tersedia',
+                      'Perlu server. Untuk sekarang, rekam video.'),
+                  btn('Rekam video', rekam),
+                ],
+              'Creator Center' => [
+                  info('Video: ${posts.length}'),
+                  info('Disukai: $likes'),
+                  info('Komentar: $komentar'),
+                  btn('Rekam video baru', rekam),
+                ],
+              'Penghasilan Kreator' => [
+                  info('Penghasilan iklan',
+                      'Angka asli hanya ada di akun AdMob pemilik aplikasi. Iklan saat ini masih iklan uji.'),
+                  btn(
+                      'Buka AdMob',
+                      () => launchUrl(Uri.https('admob.google.com', '/'),
+                          mode: LaunchMode.externalApplication)),
+                  for (final r in riwayat) info(r, 'Simulasi'),
+                ],
+              'Pengaturan Akun' => [
+                  info(name, bio),
+                  btn('Edit profil', () async {
+                    await editProfile();
+                    refresh(() {});
+                  }),
+                ],
+              'Notifikasi' => [
+                  if (riwayat.isEmpty) info('Belum ada notifikasi'),
+                  for (final r in riwayat) info(r, 'Simulasi'),
+                ],
+              'Bantuan & Dukungan' => [
+                  info('Cara menambah video', 'Tekan tombol + di bawah.'),
+                  info('Data hilang?',
+                      'Versi ini belum menyimpan data setelah ditutup.'),
+                ],
+              _ => [
+                  Center(child: Image.memory(logo, width: 96)),
+                  info('VITOK versi 1.0', 'Tonton • Buat • Bagikan'),
+                ],
+            };
+            return Scaffold(
+              appBar: AppBar(title: Text(title)),
+              body: ListView(padding: const EdgeInsets.all(16), children: isi),
+            );
+          }),
+        ),
+      );
+
   BoxDecoration get box => BoxDecoration(
       color: const Color(0xFF17171B), borderRadius: BorderRadius.circular(16));
 
   Widget tile(IconData icon, String text, Color color) => Expanded(
         child: GestureDetector(
-          onTap: soon,
+          onTap: () => open(text),
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 4),
             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -342,7 +477,7 @@ class _HomeState extends State<Home> {
         leading: icon,
         title: Text(text, style: const TextStyle(fontSize: 15)),
         trailing: const Icon(Icons.chevron_right, color: Colors.blueGrey),
-        onTap: tap ?? soon,
+        onTap: tap ?? () => open(text),
       );
 
   Widget group(List<Widget> rows) => Container(
@@ -388,23 +523,23 @@ class _HomeState extends State<Home> {
               ),
             ),
             IconButton(
-                onPressed: soon, icon: const Icon(Icons.notifications_none)),
+                onPressed: () => open('Notifikasi'), icon: const Icon(Icons.notifications_none)),
             IconButton(
-                onPressed: soon, icon: const Icon(Icons.settings_outlined)),
+                onPressed: () => open('Pengaturan Akun'), icon: const Icon(Icons.settings_outlined)),
           ]),
           const SizedBox(height: 16),
           gradient(Row(children: [
             Expanded(
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text('Saldo VITOK'),
                     SizedBox(height: 6),
                     Row(children: [
                       Icon(Icons.monetization_on,
                           color: Colors.amber, size: 30),
                       SizedBox(width: 8),
-                      Text('Rp 0',
+                      Text(rupiah(saldo),
                           style: TextStyle(
                               fontSize: 26, fontWeight: FontWeight.bold)),
                     ]),
@@ -414,7 +549,7 @@ class _HomeState extends State<Home> {
                 style: FilledButton.styleFrom(
                     backgroundColor: Colors.black38,
                     foregroundColor: Colors.white),
-                onPressed: soon,
+                onPressed: () => open('Tarik'),
                 child: const Text('Tarik')),
           ])),
           const SizedBox(height: 12),
@@ -457,7 +592,7 @@ class _HomeState extends State<Home> {
                           style: FilledButton.styleFrom(
                               backgroundColor: const Color(0xFFFFCC00),
                               foregroundColor: Colors.black),
-                          onPressed: soon,
+                          onPressed: () => open('VIP'),
                           child: const Text('Gabung Sekarang ▶')),
                     ),
                   ]),
