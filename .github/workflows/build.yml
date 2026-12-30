@@ -19,7 +19,9 @@ jobs:
           rm -rf app/test
           cd app
           flutter pub add google_mobile_ads image_picker share_plus url_launcher video_player
+          for d in android/app/src/main/res/mipmap-*; do cp ../icon.png $d/ic_launcher.png; done
           M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#android:label="vitok"#android:label="Vitok"#' $M
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' $M
           sed -i 's#</application>#<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>#' $M
           sed -i 's#</manifest>#<queries><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent></queries>\n</manifest>#' $M
