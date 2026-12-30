@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
@@ -39,6 +40,7 @@ class Post {
   final File file;
   bool liked = false;
   bool saved = false;
+  int views = 0;
   final comments = <String>[];
 }
 
@@ -81,7 +83,10 @@ class _HomeState extends State<Home> {
       );
 
   void onPage(int i) {
-    setState(() => page = i);
+    setState(() {
+      page = i;
+      if (i < posts.length) posts[i].views++;
+    });
     final ad = interstitial;
     if (++swipes % 4 == 0 && ad != null) {
       interstitial = null;
@@ -748,7 +753,7 @@ class _HomeState extends State<Home> {
         child: child,
       );
 
-  Widget profile() => SafeArea(
+  Widget akun() => SafeArea(
         child: ListView(padding: const EdgeInsets.all(12), children: [
           Row(children: [
             Expanded(
@@ -850,6 +855,214 @@ class _HomeState extends State<Home> {
           ])),
         ]),
       );
+
+  bool menuAkun = false;
+  int tabProfil = 0;
+  File? foto;
+
+  Future<void> pilihFoto() async {
+    final x = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (x != null) setState(() => foto = File(x.path));
+  }
+
+  Widget angka(int n, String t) => Padding(
+        padding: const EdgeInsets.only(right: 28),
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('$n',
+              style:
+                  const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
+          Text(t, style: const TextStyle(color: Colors.black45)),
+        ]),
+      );
+
+  Widget pil(IconData icon, String text, VoidCallback tap) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(foregroundColor: Colors.black),
+          onPressed: tap,
+          icon: Icon(icon, size: 18),
+          label: Text(text),
+        ),
+      );
+
+  Widget profile() {
+    if (menuAkun) {
+      return SafeArea(
+        child: Column(children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: IconButton(
+                onPressed: () => setState(() => menuAkun = false),
+                icon: const Icon(Icons.arrow_back)),
+          ),
+          Expanded(child: akun()),
+        ]),
+      );
+    }
+    final daftar = [
+      for (var i = 0; i < posts.length; i++)
+        if (tabProfil == 0 ||
+            (tabProfil == 2 && posts[i].saved) ||
+            (tabProfil == 3 && posts[i].liked))
+          i
+    ];
+    const ikon = [
+      Icons.grid_on,
+      Icons.lock_outline,
+      Icons.bookmark_border,
+      Icons.favorite_border
+    ];
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Theme(
+        data: ThemeData(colorScheme: const ColorScheme.light(primary: red)),
+        child: Material(
+          color: Colors.white,
+          child: SafeArea(
+            child: ListView(padding: EdgeInsets.zero, children: [
+              Row(children: [
+                IconButton(
+                    onPressed: editProfile,
+                    icon: const Icon(Icons.edit_outlined)),
+                IconButton(
+                    onPressed: () => setState(() => menuAkun = true),
+                    icon: const Icon(Icons.monetization_on,
+                        color: Colors.amber)),
+                const Spacer(),
+                IconButton(
+                    onPressed: () => open('Notifikasi'),
+                    icon: const Icon(Icons.directions_walk)),
+                IconButton(
+                    onPressed: () => SharePlus.instance.share(
+                        ShareParams(text: 'Ikuti @$name di Vitok!')),
+                    icon: const Icon(Icons.person_add_alt)),
+                IconButton(
+                    onPressed: pengaturan, icon: const Icon(Icons.menu)),
+              ]),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(children: [
+                        Expanded(
+                          child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                pil(
+                                    Icons.add,
+                                    name == 'kamu' ? 'Tambah nama' : name,
+                                    editProfile),
+                                Text('@$name',
+                                    style: const TextStyle(
+                                        color: Colors.black45)),
+                                const SizedBox(height: 12),
+                                Row(children: [
+                                  angka(0, 'Mengikuti'),
+                                  angka(0, 'Pengikut'),
+                                  angka(posts.where((p) => p.liked).length,
+                                      'Suka'),
+                                ]),
+                              ]),
+                        ),
+                        GestureDetector(
+                          onTap: pilihFoto,
+                          child: Stack(children: [
+                            CircleAvatar(
+                                radius: 46,
+                                backgroundImage: foto == null
+                                    ? MemoryImage(logo)
+                                    : FileImage(foto!) as ImageProvider),
+                            const Positioned(
+                              right: 0,
+                              bottom: 0,
+                              child: CircleAvatar(
+                                  radius: 13,
+                                  backgroundColor: Colors.cyan,
+                                  child: Icon(Icons.add,
+                                      size: 18, color: Colors.white)),
+                            ),
+                          ]),
+                        ),
+                      ]),
+                      const SizedBox(height: 16),
+                      pil(Icons.add, bio.isEmpty ? 'Tambahkan bio' : bio,
+                          editProfile),
+                      pil(Icons.shopping_bag, 'Pesanan Anda', bukaKeranjang),
+                    ]),
+              ),
+              Row(children: [
+                for (var t = 0; t < 4; t++)
+                  Expanded(
+                    child: IconButton(
+                      onPressed: () => setState(() => tabProfil = t),
+                      icon: Icon(ikon[t],
+                          color:
+                              tabProfil == t ? Colors.black : Colors.black38),
+                    ),
+                  ),
+              ]),
+              const Divider(height: 1),
+              if (tabProfil == 1)
+                const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Text('Video privat belum tersedia',
+                      textAlign: TextAlign.center),
+                )
+              else
+                GridView.count(
+                  crossAxisCount: 3,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.zero,
+                  mainAxisSpacing: 2,
+                  crossAxisSpacing: 2,
+                  childAspectRatio: .75,
+                  children: [
+                    for (final i in daftar)
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            tab = 0;
+                            following = false;
+                            page = i;
+                          });
+                          pages.jumpToPage(i);
+                        },
+                        child: ColoredBox(
+                          color: Colors.black,
+                          child: Stack(fit: StackFit.expand, children: [
+                            AbsorbPointer(
+                                child: Video(posts[i].file,
+                                    active: false,
+                                    key: ObjectKey(posts[i]))),
+                            Positioned(
+                              left: 6,
+                              bottom: 6,
+                              child: Text('▷ ${posts[i].views}',
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold)),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    if (tabProfil == 0)
+                      InkWell(
+                        onTap: addVideo,
+                        child: const ColoredBox(
+                            color: Color(0xFFF2F2F2),
+                            child: Icon(Icons.add, color: red, size: 40)),
+                      ),
+                  ],
+                ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget navItem(int i, IconData icon, String label) => Expanded(
         child: InkWell(
